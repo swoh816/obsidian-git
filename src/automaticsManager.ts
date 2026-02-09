@@ -108,14 +108,19 @@ export default class AutomaticsManager {
         }
 
         if (!this.timeoutIDCommitAndSync && !this.plugin.autoCommitDebouncer) {
-            const lastAutos = this.loadLastAuto();
-
             if (this.plugin.settings.autoSaveInterval > 0) {
-                const diff = this.diff(
-                    this.plugin.settings.autoSaveInterval,
-                    lastAutos.backup
-                );
-                this.startAutoCommitAndSync(diff);
+                if (this.plugin.settings.autoBackupAfterFileChange) {
+                    this.startAutoCommitAndSync(
+                        this.plugin.settings.autoSaveInterval
+                    );
+                } else {
+                    const lastAutos = this.loadLastAuto();
+                    const diff = this.diff(
+                        this.plugin.settings.autoSaveInterval,
+                        lastAutos.backup
+                    );
+                    this.startAutoCommitAndSync(diff);
+                }
             }
         }
     }
